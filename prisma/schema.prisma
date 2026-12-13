@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+  WITHDRAWN
+}
+
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  name String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  applications Application[]
+  resumes ResumeRecord[]
+  portfolio PortfolioItem[]
+  interviews InterviewSession[]
+}
+
+model Application {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  company String @db.VarChar(160)
+  title String @db.VarChar(160)
+  url String?
+  status ApplicationStatus @default(SAVED)
+  deadline DateTime?
+  followUpAt DateTime?
+  notes String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events StatusEvent[]
+  interviews InterviewSession[]
+  @@unique([id, ownerId])
+  @@index([ownerId, status])
+  @@index([ownerId, deadline])
+  @@index([ownerId, followUpAt])
+}
+
+model StatusEvent {
+  id String @id @default(cuid())
+  applicationId String
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  fromStatus ApplicationStatus?
+  toStatus ApplicationStatus
+  createdAt DateTime @default(now())
+  @@index([applicationId, createdAt])
+}
+
+model ResumeRecord {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title String @db.VarChar(160)
+  summary String @default("")
+  skills String[] @default([])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerId, updatedAt])
+}
+
+model PortfolioItem {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title String @db.VarChar(160)
+  description String @default("")
+  url String?
+  skills String[] @default([])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerId, updatedAt])
+}
+
+model InterviewSession {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  applicationId String?
+  application Application? @relation(fields: [applicationId, ownerId], references: [id, ownerId], onDelete: Cascade)
+  title String @db.VarChar(160)
+  scheduledAt DateTime?
+  preparation String @default("")
+  reflection String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerId, scheduledAt])
+}
