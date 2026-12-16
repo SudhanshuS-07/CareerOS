@@ -1,4 +1,7 @@
 import type { ReactNode } from 'react';
+import { redirect } from 'next/navigation';
+import { currentUser } from '@/lib/session';
+import AccountControls from './account-controls';
 
 const sections = [
   { id: 'overview', label: 'Overview', icon: 'grid' },
@@ -36,7 +39,9 @@ const metrics = [
   { label: 'Follow-ups', icon: 'clock', note: 'Keep deadlines in sight' },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const user = await currentUser();
+  if (!user) redirect('/sign-in');
   return (
     <div className="workspace">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -46,22 +51,22 @@ export default function Home() {
           <p className="nav-label">WORKSPACE</p>
           {sections.map(section => <a key={section.id} href={'#' + section.id}><Icon name={section.icon}/><span>{section.label}</span></a>)}
         </nav>
-        <div className="sidebar-note"><span className="status-dot" aria-hidden="true"/>Development preview<p>Private accounts and live data are not connected yet.</p></div>
+        <div className="sidebar-note"><span className="status-dot" aria-hidden="true"/>Signed in<p>Private workspace</p></div>
       </aside>
       <main id="main" className="main-content" tabIndex={-1}>
-        <header className="topbar"><span>Workspace / Overview</span><span className="preview-tag">Preview mode</span></header>
+        <header className="topbar"><span>Workspace / Overview</span><span className="preview-tag">Private workspace</span></header>
         <section id="overview" aria-labelledby="overview-title" className="hero">
           <div><p className="eyebrow">YOUR NEXT CHAPTER</p><h1 id="overview-title">Make your next move<br className="desktop-break"/> with clarity.</h1><p>One workspace for your applications, preparation and professional growth.</p></div>
           <a className="primary-link" href="#pipeline">Explore workspace <Icon name="arrow"/></a>
         </section>
-        <div className="section-heading"><h2>Career snapshot</h2><span>Awaiting account connection</span></div>
+        <div className="section-heading"><h2>Career snapshot</h2><span>Analytics pending</span></div>
         <div className="metrics">
           {metrics.map(metric => <article className="metric" key={metric.label}><div className="metric-label">{metric.label}<Icon name={metric.icon}/></div><strong aria-label="Not available">—</strong><p>{metric.note}</p></article>)}
         </div>
         <div className="dashboard-grid">
           <Panel id="pipeline" title="Application pipeline" description="A clear view of every stage of your search.">
             <div className="pipeline">{['Saved', 'Applied', 'Interview', 'Offer'].map(stage => <div key={stage}><span>{stage}</span><strong aria-label="Not available">—</strong></div>)}</div>
-            <div className="empty-state"><span className="empty-icon"><Icon name="briefcase"/></span><h3>Your pipeline starts here</h3><p>Application tracking will become available after account and database integration. No sample records are presented as real data.</p></div>
+            <div className="empty-state"><span className="empty-icon"><Icon name="briefcase"/></span><h3>Your pipeline starts here</h3><p>Application tracking will become available after the application UI milestone. No sample records are presented as real data.</p></div>
           </Panel>
           <Panel id="preparation" title="Interview preparation" description="Make preparation part of your routine.">
             <div className="empty-state"><span className="empty-icon"><Icon name="calendar"/></span><h3>Plan your next interview</h3><p>Interview sessions and follow-up reminders are upcoming milestones.</p></div>
@@ -70,9 +75,9 @@ export default function Home() {
             <div className="document-row"><Icon name="file"/><div><h3>Resume records</h3><p>Version and metadata management planned.</p></div></div>
             <div className="document-row"><Icon name="grid"/><div><h3>Portfolio projects</h3><p>Project evidence and links planned.</p></div></div>
           </Panel>
-          <section className="panel roadmap" aria-labelledby="roadmap-title"><p className="eyebrow">BUILD STATUS</p><h2 id="roadmap-title">Designed for your next step.</h2><p>This is the interface foundation, not a connected account dashboard. Authentication and persistence are next.</p><a href="#overview">Back to overview <Icon name="arrow"/></a></section>
+          <section className="panel roadmap" aria-labelledby="roadmap-title"><p className="eyebrow">BUILD STATUS</p><h2 id="roadmap-title">Designed for your next step.</h2><p>Your account is connected. Application tracking and analytics are the next interface milestones.</p><a href="#overview">Back to overview <Icon name="arrow"/></a></section>
         </div>
-        <footer>CareerOS · Development preview · No personal data collected by this screen.</footer>
+        <AccountControls name={user.name} email={user.email}/><footer>CareerOS · Private workspace</footer>
       </main>
     </div>
   );

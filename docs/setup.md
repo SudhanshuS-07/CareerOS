@@ -9,4 +9,4 @@ Prerequisites: Node.js 22.12+ and npm; PostgreSQL 16 (or Docker Compose for a lo
 5. Run `npm run dev` and open http://localhost:3000.
 6. Run `npm run typecheck`, `npm run lint`, and `npm run build` for checks.
 
-The Compose password is for loopback-only local development, never production. No hosted services are required. The current scaffold does not implement authentication or private APIs. Dependency ranges are provisional until a real install generates a lockfile; the schema and build must be validated before claiming runtime readiness.
+The Compose password is for loopback-only local development, never production. No hosted services are required. The source now implements credentials authentication and owner-scoped application APIs. After migrating, open `/sign-in` to create a local account. Use the exact `APP_ORIGIN` in your browser. No public registration should be enabled until verification and operational controls are ready. Dependency ranges are provisional until a real install generates a lockfile; the schema and build must be validated before claiming runtime readiness.
