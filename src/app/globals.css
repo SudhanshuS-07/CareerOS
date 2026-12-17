@@ -83,3 +83,36 @@ footer { margin-top: 28px; color: var(--muted); font-size: 11px; }
 .account-panel { margin-top: 20px; }
 .account-panel form { max-width: 420px; }
 .account-form [role=alert] { color: #ffb8b8; }
+
+/* Application management */
+#pipeline { grid-column: 1 / -1; }
+.application-manager { margin-top: 22px; }
+.application-toolbar, .application-row-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.application-toolbar p, .application-row-heading p, .application-dates dt, .application-form p { color: var(--muted); font-size: 13px; }
+.application-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.application-quiet, .application-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 13px; border: 1px solid #526579; border-radius: 8px; font-size: 13px; font-weight: 600; background: transparent; color: var(--text); }
+.application-quiet:hover { background: #24364c; }
+.application-danger { border-color: #e18e94; color: #ffc5c5; }
+.application-manager button { cursor: pointer; }
+.application-manager button:disabled { opacity: .55; cursor: not-allowed; }
+.application-form { margin: 16px 0; padding: 18px; background: #0e1728; border: 1px solid var(--border); border-radius: 12px; }
+.application-form h3 { font-size: 16px; font-weight: 650; margin-bottom: 14px; }
+.application-form fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.application-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.application-fields label { display: grid; gap: 6px; min-width: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.application-wide { grid-column: 1 / -1; }
+.application-fields input, .application-fields select, .application-fields textarea { min-width: 0; width: 100%; border: 1px solid #526579; border-radius: 8px; padding: 11px; min-height: 44px; background: #111b2d; color: var(--text); font: inherit; }
+.application-fields textarea { resize: vertical; }
+.application-form .application-actions { margin-top: 16px; }
+.application-notice:not(:empty), .application-error { padding: 12px 0; color: var(--accent); font-size: 13px; }
+.application-error { color: #ffb8b8; display: flex; align-items: center; gap: 10px; }
+.application-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.application-list li { padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: #111e30; overflow-wrap: anywhere; }
+.application-row-heading h3 { font-size: 16px; font-weight: 650; }
+.application-status { border: 1px solid #526579; border-radius: 20px; padding: 4px 10px; font-size: 12px; }
+.application-status[data-stage=OFFER] { color: var(--accent); border-color: #43887c; }
+.application-status[data-stage=INTERVIEW] { color: #e1c6ff; border-color: #886ca8; }
+.application-dates { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; font-size: 13px; }
+.application-notes { white-space: pre-wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.application-list .application-actions { margin-top: 12px; }
+@media (max-width: 540px) { .application-fields { grid-template-columns: 1fr; } .application-form { padding: 12px; } }

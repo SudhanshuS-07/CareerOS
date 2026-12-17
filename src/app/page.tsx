@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/session';
 import AccountControls from './account-controls';
+import ApplicationManager from './application-manager';
 
 const sections = [
   { id: 'overview', label: 'Overview', icon: 'grid' },
@@ -65,8 +66,7 @@ export default async function Home() {
         </div>
         <div className="dashboard-grid">
           <Panel id="pipeline" title="Application pipeline" description="A clear view of every stage of your search.">
-            <div className="pipeline">{['Saved', 'Applied', 'Interview', 'Offer'].map(stage => <div key={stage}><span>{stage}</span><strong aria-label="Not available">—</strong></div>)}</div>
-            <div className="empty-state"><span className="empty-icon"><Icon name="briefcase"/></span><h3>Your pipeline starts here</h3><p>Application tracking will become available after the application UI milestone. No sample records are presented as real data.</p></div>
+            <ApplicationManager/>
           </Panel>
           <Panel id="preparation" title="Interview preparation" description="Make preparation part of your routine.">
             <div className="empty-state"><span className="empty-icon"><Icon name="calendar"/></span><h3>Plan your next interview</h3><p>Interview sessions and follow-up reminders are upcoming milestones.</p></div>
@@ -75,7 +75,7 @@ export default async function Home() {
             <div className="document-row"><Icon name="file"/><div><h3>Resume records</h3><p>Version and metadata management planned.</p></div></div>
             <div className="document-row"><Icon name="grid"/><div><h3>Portfolio projects</h3><p>Project evidence and links planned.</p></div></div>
           </Panel>
-          <section className="panel roadmap" aria-labelledby="roadmap-title"><p className="eyebrow">BUILD STATUS</p><h2 id="roadmap-title">Designed for your next step.</h2><p>Your account is connected. Application tracking and analytics are the next interface milestones.</p><a href="#overview">Back to overview <Icon name="arrow"/></a></section>
+          <section className="panel roadmap" aria-labelledby="roadmap-title"><p className="eyebrow">BUILD STATUS</p><h2 id="roadmap-title">Designed for your next step.</h2><p>Your account is connected. Manage your applications below. Kanban and analytics are upcoming milestones.</p><a href="#overview">Back to overview <Icon name="arrow"/></a></section>
         </div>
         <AccountControls name={user.name} email={user.email}/><footer>CareerOS · Private workspace</footer>
       </main>
